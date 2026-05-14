@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'Inter', sans-serif;
+  --font-heading: 'Inter', sans-serif;
+}
+
+:root {
+  --color-background: #f8faf9;
+  --color-foreground: #1a2e2a;
+  --color-card: #ffffff;
+  --color-card-foreground: #1a2e2a;
+  --color-primary: #0d9488;
+  --color-primary-foreground: #ffffff;
+  --color-muted: #f0f5f4;
+  --color-muted-foreground: #5f7a74;
+  --color-border: #dfe9e6;
+  --color-ring: #0d9488;
+  --color-accent: #ecf5f3;
+  --color-accent-foreground: #1a3a34;
+}
+
+.dark {
+  --color-background: #1e1e1e;
+  --color-foreground: #d4d4d4;
+  --color-card: #252526;
+  --color-card-foreground: #d4d4d4;
+  --color-primary: #2dd4bf;
+  --color-primary-foreground: #1e1e1e;
+  --color-muted: #2d2d2d;
+  --color-muted-foreground: #808080;
+  --color-border: #3e3e3e;
+  --color-ring: #2dd4bf;
+  --color-accent: #2d2d2d;
+  --color-accent-foreground: #d4d4d4;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@utility bg-background {
+  background-color: var(--color-background);
+}
+@utility bg-card {
+  background-color: var(--color-card);
+}
+@utility bg-primary {
+  background-color: var(--color-primary);
+}
+@utility bg-muted {
+  background-color: var(--color-muted);
+}
+@utility bg-accent {
+  background-color: var(--color-accent);
+}
+@utility text-foreground {
+  color: var(--color-foreground);
+}
+@utility text-card-foreground {
+  color: var(--color-card-foreground);
+}
+@utility text-primary {
+  color: var(--color-primary);
+}
+@utility text-primary-foreground {
+  color: var(--color-primary-foreground);
+}
+@utility text-muted-foreground {
+  color: var(--color-muted-foreground);
+}
+@utility text-accent-foreground {
+  color: var(--color-accent-foreground);
+}
+@utility border-border {
+  border-color: var(--color-border);
+}
+@utility border-ring {
+  border-color: var(--color-ring);
+}
+@utility border-input {
+  border-color: var(--color-border);
+}
+@utility ring-ring\/50 {
+  --tw-ring-color: color-mix(in srgb, var(--color-ring) 50%, transparent);
+}
+@utility bg-input\/30 {
+  background-color: color-mix(in srgb, var(--color-border) 30%, transparent);
+}
+@utility bg-secondary {
+  background-color: var(--color-muted);
+}
+@utility text-secondary-foreground {
+  color: var(--color-foreground);
+}
+@utility bg-destructive {
+  background-color: #ef4444;
+}
+@utility text-destructive {
+  color: #ef4444;
+}
+@utility border-destructive {
+  border-color: #ef4444;
+}
+
+/* Hide native number input spinners - user types directly */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Fix select dropdown for dark mode */
+.dark select option {
+  background-color: #252526;
+  color: #d4d4d4;
+}
